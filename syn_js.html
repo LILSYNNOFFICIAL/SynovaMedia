@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080a11">
+  <meta name="description" content="SYN.js is a browser-first 3D game engine in development by SYNOVA Media, designed around visual quality, performance, and AI-assisted creation.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SYN.js | A New Dimension of Game Development">
+  <meta property="og:description" content="A browser-first 3D game engine in development by SYNOVA Media.">
+  <meta property="og:image" content="https://raw.githubusercontent.com/LILSYNNOFFICIAL/syn.js/main/img/syn_js_logo1.png">
+  <title>SYN.js | SYNOVA Media</title>
+  <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/LILSYNNOFFICIAL/syn.js/main/img/syn_js_icon1.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:dark;--bg:#080a11;--panel:#101522;--line:rgba(190,211,255,.14);--text:#eef3ff;--muted:#9aa8bd;--blue:#9bc7ff;--violet:#a98aff;--cyan:#80e3ef}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-width:320px;background:radial-gradient(ellipse at 50% -10%,rgba(91,113,214,.2),transparent 42%),radial-gradient(ellipse at 100% 42%,rgba(35,180,207,.08),transparent 35%),var(--bg);color:var(--text);font-family:"DM Sans",sans-serif}a{color:inherit;text-decoration:none}a:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}.wrap{width:min(1120px,calc(100% - 44px));margin:auto}
+    header{height:76px;display:flex;align-items:center;border-bottom:1px solid var(--line);background:rgba(8,10,17,.78);backdrop-filter:blur(18px)}.nav{display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:12px;font:800 13px Manrope,sans-serif;letter-spacing:.18em}.brand img{width:34px;height:34px;object-fit:contain}.brand span{color:#8795aa;font-weight:500}.back{color:#aab8cd;font-size:12px}.back:hover{color:#fff}
+    .hero{position:relative;overflow:hidden;padding:86px 0 78px;text-align:center;border-bottom:1px solid var(--line)}.hero:before,.hero:after{content:"";position:absolute;z-index:-1;border:1px solid rgba(158,192,255,.12);border-radius:50%;aspect-ratio:1;left:50%;top:48%;transform:translate(-50%,-50%);width:min(720px,90vw);box-shadow:0 0 100px rgba(112,119,255,.08),inset 0 0 90px rgba(112,119,255,.06)}.hero:after{width:min(510px,70vw);border-color:rgba(127,222,239,.13)}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:#a9bad3;font-size:10px;letter-spacing:.22em;text-transform:uppercase}.eyebrow i{width:6px;height:6px;border-radius:50%;background:#8ce5ed;box-shadow:0 0 14px #8ce5ed}.logo{display:block;width:min(560px,85%);max-height:180px;object-fit:contain;margin:28px auto 20px;filter:drop-shadow(0 12px 45px rgba(105,118,255,.2))}.hero h1{margin:0;font:700 clamp(36px,6vw,64px)/1.08 Manrope,sans-serif;letter-spacing:-.055em}.hero h1 span{background:linear-gradient(100deg,#91bfff,#c4a1ff 55%,#7de4ec);background-clip:text;color:transparent}.hero p{max-width:680px;margin:20px auto 0;color:#aab6c9;font-size:15px;line-height:1.85}.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:30px}.button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 18px;border:1px solid rgba(165,198,255,.32);border-radius:6px;background:linear-gradient(120deg,rgba(113,145,255,.18),rgba(81,206,223,.08));font-size:12px;font-weight:600;transition:transform .2s,border-color .2s}.button:hover{transform:translateY(-2px);border-color:rgba(170,222,255,.75)}.button.secondary{background:rgba(255,255,255,.025);color:#bdc9db}
+    section{padding:72px 0}.kicker{color:#91a9c9;font-size:10px;letter-spacing:.2em;text-transform:uppercase}.heading{margin:13px 0 14px;font:650 clamp(28px,4vw,42px)/1.16 Manrope,sans-serif;letter-spacing:-.045em}.lead{max-width:760px;margin:0;color:var(--muted);font-size:14px;line-height:1.85}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:30px}.card{padding:24px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(145deg,rgba(154,182,255,.075),rgba(255,255,255,.015)),rgba(12,16,27,.8);box-shadow:inset 0 1px rgba(255,255,255,.04)}.card .num{color:#8e9fba;font-size:10px;letter-spacing:.15em}.card h3{margin:12px 0 8px;font:650 19px Manrope,sans-serif}.card p{margin:0;color:var(--muted);font-size:13px;line-height:1.8}.status{display:inline-flex;margin-top:18px;padding:6px 9px;border:1px solid rgba(131,225,218,.23);border-radius:4px;color:#a2e8e0;font-size:9px;letter-spacing:.12em;text-transform:uppercase}.docs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}.doc{padding:19px;border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.025);transition:background .2s,border-color .2s}.doc:hover{background:rgba(139,169,255,.08);border-color:rgba(163,197,255,.4)}.doc strong{display:block;font-size:13px}.doc span{display:block;margin-top:7px;color:var(--muted);font-size:11px;line-height:1.6}.doc b{display:block;margin-top:14px;color:#b5d2ff;font-size:10px;font-weight:600}
+    .callout{padding:24px;border-left:2px solid #9c9cff;background:linear-gradient(90deg,rgba(143,139,255,.1),transparent)}.callout strong{font:600 16px Manrope,sans-serif}.callout p{margin:8px 0 0;color:var(--muted);font-size:13px;line-height:1.8}footer{padding:25px 0 35px;border-top:1px solid var(--line);color:#8492a7;font-size:10px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    @media(max-width:700px){header{height:66px}.hero{padding:65px 0 58px}.hero p{font-size:13px}.grid{grid-template-columns:1fr}.docs{grid-template-columns:1fr}section{padding:55px 0}.logo{max-height:130px}.foot{flex-direction:column}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+  </style>
+</head>
+<body>
+  <header><div class="wrap nav">
+    <a class="brand" href="/" aria-label="SYNOVA Media home"><img src="https://raw.githubusercontent.com/LILSYNNOFFICIAL/syn.js/main/img/syn_js_icon1.png" alt="">SYNOVA<span>MEDIA</span></a>
+    <a class="back" href="/#technology">← Back to Technology</a>
+  </div></header>
+  <main>
+    <div class="hero"><div class="wrap">
+      <div class="eyebrow"><i></i> A SYNOVA MEDIA TECHNOLOGY PROJECT</div>
+      <img class="logo" src="https://raw.githubusercontent.com/LILSYNNOFFICIAL/syn.js/main/img/syn_js_logo1.png" alt="SYN.js">
+      <h1>A new dimension of<br><span>game development.</span></h1>
+      <p>A next-generation, lightweight, browser-first 3D game engine being developed around high visual quality, practical performance, and AI-assisted creation. Build for the browser. Create without unnecessary barriers.</p>
+      <div class="actions">
+        <a class="button" href="https://github.com/LILSYNNOFFICIAL/syn.js">Explore the GitHub repository ↗</a>
+        <a class="button secondary" href="https://github.com/LILSYNNOFFICIAL/syn.js/issues/1">Follow development ↗</a>
+      </div>
+    </div></div>
+    <section><div class="wrap">
+      <div class="kicker">THE VISION</div><h2 class="heading">Powerful tools. An open creative canvas.</h2>
+      <p class="lead">SYN.js is being designed to bring a modern 3D development workflow into the browser, while keeping a code-first path available to experienced developers. The goal is to make impressive interactive experiences more approachable without hiding the underlying technology.</p>
+      <div class="grid">
+        <article class="card"><span class="num">01 / RENDERING</span><h3>Modern 3D visuals</h3><p>A WebGPU-first rendering direction, physically based materials, lighting, animation, and a compatibility strategy grounded in real browser and device testing.</p></article>
+        <article class="card"><span class="num">02 / PERFORMANCE</span><h3>Designed to adapt</h3><p>Adaptive quality, asset optimization, level of detail, and careful profiling are intended to help experiences scale across desktop and mobile hardware.</p></article>
+        <article class="card"><span class="num">03 / CREATION</span><h3>Visual and code workflows</h3><p>A planned browser-based editor will make it easier to assemble scenes and work with assets, while JavaScript and TypeScript remain first-class development paths.</p></article>
+        <article class="card"><span class="num">04 / AI DEVELOPMENT</span><h3>AI as a creative partner</h3><p>Optional AI assistance is planned for scene creation, scripts, debugging, and iteration. Generated changes should remain reviewable, permission-controlled, and reversible.</p></article>
+      </div>
+    </div></section>
+    <section><div class="wrap">
+      <div class="kicker">PLANNED CAPABILITIES</div><h2 class="heading">From the first scene to the final frame.</h2>
+      <div class="grid">
+        <article class="card"><h3>3D assets and materials</h3><p>First-class glTF and GLB workflows, physically based materials, asset validation, and an optimization pipeline.</p></article>
+        <article class="card"><h3>Browser-based studio</h3><p>A planned scene viewport, hierarchy, inspector, asset browser, transform tools, animation controls, and integrated code editor.</p></article>
+        <article class="card"><h3>Cinematics</h3><p>Planned WebM and MP4 cutscene playback alongside real-time scripted cameras, character animation, dialogue, and timeline events.</p></article>
+        <article class="card"><h3>Lightweight runtime</h3><p>A runtime designed to keep exported browser games focused, with editor-only tools kept separate from player builds.</p></article>
+      </div>
+    </div></section>
+    <section><div class="wrap">
+      <div class="kicker">DEVELOPMENT STATUS</div><h2 class="heading">The foundation comes first.</h2>
+      <div class="callout"><strong>Currently in pre-development.</strong><p>The repository and project documentation are established. The rendering architecture is still being evaluated. The engine, editor, and runtime are not yet available as a release. The first milestone is to compare rendering approaches, establish a repeatable benchmark, and produce a small working browser prototype.</p></div>
+      <div class="docs">
+        <a class="doc" href="https://github.com/LILSYNNOFFICIAL/syn.js/blob/main/README.md"><strong>Project overview</strong><span>Vision, intended capabilities, and development principles.</span><b>Read README ↗</b></a>
+        <a class="doc" href="https://github.com/LILSYNNOFFICIAL/syn.js/blob/main/docs/ROADMAP.md"><strong>Development roadmap</strong><span>Phased milestones and acceptance criteria.</span><b>View roadmap ↗</b></a>
+        <a class="doc" href="https://github.com/LILSYNNOFFICIAL/syn.js/blob/main/docs/architecture/OVERVIEW.md"><strong>Architecture</strong><span>Planned engine layers and open technical questions.</span><b>Explore architecture ↗</b></a>
+        <a class="doc" href="https://github.com/LILSYNNOFFICIAL/syn.js/blob/main/docs/decisions/ADR-0001-rendering-architecture.md"><strong>Rendering decision</strong><span>Options under evaluation and evidence required.</span><b>Read ADR-0001 ↗</b></a>
+        <a class="doc" href="https://github.com/LILSYNNOFFICIAL/syn.js/blob/main/AGENTS.md"><strong>Developer and AI guide</strong><span>Repository instructions for Codex and contributors.</span><b>Read agent guide ↗</b></a>
+        <a class="doc" href="https://github.com/LILSYNNOFFICIAL/syn.js/issues"><strong>Development tracker</strong><span>Follow progress, report issues, and discuss ideas.</span><b>Open GitHub issues ↗</b></a>
+      </div>
+    </div></section>
+  </main>
+  <footer><div class="wrap foot"><span>© 2026 SYNOVA Media. SYN.js is an independent technology project.</span><a href="https://www.synovamedia.com/">SYNOVA Media ↗</a></div></footer>
+</body>
+</html>
