@@ -44,6 +44,11 @@ export const ventures = [
 
 export const technologyProjects = [
   {
+    name: "SYN.js", category: "3D GAME ENGINE",
+    description: "A browser-first 3D game engine in development, focused on high visual quality, performance, GLB assets, and AI-assisted creation.",
+    icon: Blocks, href: "/syn_js.html", status: "In development"
+  },
+  {
     name: "BlueNote", category: "AI PRODUCTIVITY",
     description: "An AI-assisted workspace concept bringing notes, tasks, planning, and connected knowledge together.",
     icon: Layers3, status: "Portfolio preview"
