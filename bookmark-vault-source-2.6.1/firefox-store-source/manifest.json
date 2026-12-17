@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Bookmark Vault - Power Organizer",
-  "version": "2.6.1",
+  "version": "2.6.2",
   "description": "A local-first Firefox bookmark command center with strict exact-URL duplicate detection, AI/API integrations, and an expanded feature workbench. Optional MCP companion available separately.",
   "permissions": [
     "bookmarks",
@@ -37,7 +37,10 @@
       "description": "Open Bookmark Vault"
     }
   },
-  "host_permissions": ["http://127.0.0.1:37651/*", "http://localhost:37651/*"],
+  "host_permissions": [
+    "http://127.0.0.1:37651/*",
+    "http://localhost:37651/*"
+  ],
   "optional_host_permissions": [
     "http://*/*",
     "https://*/*"
