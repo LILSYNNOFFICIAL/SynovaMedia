@@ -1,0 +1,48 @@
+name: Extract Bookmark Vault Source
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - ".github/workflows/extract-bookmark-vault.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Verify and extract release archives
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="public/bookmark/vault"
+          mkdir -p bookmark-vault-source-2.6.1/full-source
+          mkdir -p bookmark-vault-source-2.6.1/firefox-store-source
+          mkdir -p bookmark-vault-source-2.6.1/mcp-companion
+          unzip -t "$base/bookmark-vault-full-source-2.6.1.zip"
+          unzip -t "$base/bookmark-vault-firefox-store-source-2.6.1.zip"
+          unzip -t "$base/bookmark-vault-mcp-companion-2.6.1.zip"
+          unzip -oq "$base/bookmark-vault-full-source-2.6.1.zip" -d bookmark-vault-source-2.6.1/full-source
+          unzip -oq "$base/bookmark-vault-firefox-store-source-2.6.1.zip" -d bookmark-vault-source-2.6.1/firefox-store-source
+          unzip -oq "$base/bookmark-vault-mcp-companion-2.6.1.zip" -d bookmark-vault-source-2.6.1/mcp-companion
+          echo "Extracted source inventory:"
+          find bookmark-vault-source-2.6.1 -type f -printf '%p (%s bytes)\n' | sort
+
+      - name: Commit extracted source
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bookmark-vault-source-2.6.1
+          if git diff --cached --quiet; then
+            echo "No extracted source changes to commit."
+          else
+            git commit -m "Extract Bookmark Vault 2.6.1 source for maintenance"
+            git push
+          fi
