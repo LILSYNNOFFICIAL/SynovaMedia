@@ -90,6 +90,11 @@ export const technologyProjects = [
   }
 ];
 
+  {
+    name: "Bookmark Vault", category: "FIREFOX PRODUCTIVITY",
+    description: "A dedicated Firefox bookmark manager with exact-URL duplicate auditing, controlled bulk selection, and optional AI integrations.",
+    icon: Layers3, href: "/bookmark/", status: "Project page"
+  },
 export const services = [
   {
     title: "AI Development & Integration",
