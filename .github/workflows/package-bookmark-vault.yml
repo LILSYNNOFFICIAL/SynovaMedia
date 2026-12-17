@@ -11,6 +11,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: bookmark-vault-release-packaging
+  cancel-in-progress: true
+
 jobs:
   package:
     runs-on: ubuntu-latest
