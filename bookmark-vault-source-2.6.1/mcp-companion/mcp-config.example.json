@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "bookmark-vault": {
+      "command": "node",
+      "args": ["C:/PATH/TO/bookmark-vault/mcp-server.mjs"],
+      "description": "Local Firefox bookmark library tools"
+    }
+  }
+}
