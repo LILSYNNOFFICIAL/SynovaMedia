@@ -1,0 +1,45 @@
+name: Package Bookmark Vault Releases
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "bookmark-vault-source-2.6.1/full-source/**"
+      - "bookmark-vault-source-2.6.1/firefox-store-source/**"
+      - ".github/workflows/package-bookmark-vault.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Build source archives
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="public/bookmark/vault"
+          mkdir -p "$out"
+          (cd bookmark-vault-source-2.6.1/full-source && zip -qr "$GITHUB_WORKSPACE/$out/bookmark-vault-full-source-2.6.2.zip" .)
+          (cd bookmark-vault-source-2.6.1/firefox-store-source && zip -qr "$GITHUB_WORKSPACE/$out/bookmark-vault-firefox-store-source-2.6.2.zip" .)
+          unzip -t "$out/bookmark-vault-full-source-2.6.2.zip"
+          unzip -t "$out/bookmark-vault-firefox-store-source-2.6.2.zip"
+          ls -lh "$out"/*2.6.2.zip
+
+      - name: Commit release archives
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/bookmark/vault/*2.6.2.zip
+          if git diff --cached --quiet; then
+            echo "Release archives are already current."
+          else
+            git commit -m "Package Bookmark Vault 2.6.2 source archives"
+            git push
+          fi
