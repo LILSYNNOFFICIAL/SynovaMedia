@@ -9,7 +9,8 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: "index.html",
-        synJs: "syn_js.html"
+        synJs: "syn_js.html",
+        prompts: "prompts.html"
       }
     }
   }
