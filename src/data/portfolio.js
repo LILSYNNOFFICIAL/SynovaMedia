@@ -10,6 +10,9 @@ export const navigation = [
     { label: "Technology", href: "#technology", detail: "Software, AI and digital products" },
     { label: "Creative", href: "#creative", detail: "Music, motion and visual media" }
   ] },
+  { label: "AI", href: "/prompts.html", menu: [
+    { label: "Prompts", href: "/prompts.html", detail: "Prompt library and reusable AI workflows" }
+  ] },
   { label: "Services", href: "#services" },
   { label: "About", href: "#about" },
   { label: "Contact", href: "#contact" }
